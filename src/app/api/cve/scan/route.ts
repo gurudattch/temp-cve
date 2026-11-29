@@ -7,8 +7,8 @@ import {
 } from "@/lib/cve/types";
 
 export const runtime = "nodejs";
-// Allow long scans (rate-limited NVD calls) up to 5 minutes
-export const maxDuration = 300;
+// Vercel Hobby allows up to 60s per function; increase on Pro if scanning large batches.
+export const maxDuration = 60;
 
 function buildStats(results: PackageScanResult[]) {
   let critical = 0,
